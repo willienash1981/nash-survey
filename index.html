@@ -368,6 +368,57 @@
     font-size: 14px;
   }
 
+  /* Referral block */
+  .referral-incentive {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.03));
+    border: 1px solid var(--gold-light);
+    border-radius: 8px;
+    padding: 16px;
+    margin: 12px 0;
+  }
+
+  .referral-incentive .gift-icon { font-size: 28px; }
+
+  .referral-incentive strong {
+    display: block;
+    color: var(--navy);
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+
+  .referral-incentive p {
+    color: var(--text-light);
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  .referral-cta {
+    display: block;
+    text-align: center;
+    background: var(--gold);
+    color: var(--white);
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    margin: 12px 0 8px;
+    transition: background 0.2s;
+  }
+
+  .referral-cta:hover { background: #b8963e; }
+
+  .referral-hint {
+    font-size: 12px;
+    color: var(--text-light);
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
   /* Prototype banner */
   .proto-banner {
     background: var(--navy);
@@ -603,9 +654,18 @@
         </div>
       </div>
 
-      <div class="form-group">
+      <div class="form-group referral-block">
         <label>Do you know anyone who might benefit from our services?</label>
-        <textarea placeholder="Name, phone, or email — we'll treat them right."></textarea>
+        <div class="referral-incentive">
+          <div class="gift-icon">🎁</div>
+          <div>
+            <strong>$75 Gift Card Referral Program</strong>
+            <p>For every referral you send our way, we'll mail you a $75 gift card just to say thank you.</p>
+          </div>
+        </div>
+        <a href="#" id="referralLink" class="referral-cta" target="_blank">Share Your Personal Referral Link →</a>
+        <p class="referral-hint">Or share a name below and we'll reach out personally:</p>
+        <textarea placeholder="Name, phone, or email"></textarea>
       </div>
 
       <div class="form-group">
@@ -643,6 +703,10 @@
   if (params.get('name')) document.getElementById('clientName').value = params.get('name');
   if (params.get('address')) document.getElementById('jobAddress').value = params.get('address');
   if (params.get('project')) document.getElementById('projectNum').value = params.get('project');
+
+  // LeadChuck referral link — pre-filled per client from NashOS
+  const referralUrl = params.get('referral') || 'https://leadchuck.com';
+  document.getElementById('referralLink').href = referralUrl;
 
   function goPage(n) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
